@@ -8,7 +8,7 @@ buildscript {
     dependencies {
         constraints {
             classpath("com.fasterxml.jackson.core:jackson-core:2.23.0")
-            classpath("com.fasterxml.jackson.core:jackson-databind:2.23.0")
+            classpath("com.fasterxml.jackson.core:jackson-databind:2.23.1")
             classpath("org.jsoup:jsoup:1.24.1")
         }
     }
