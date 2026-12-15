@@ -9,11 +9,8 @@
 
 ### Changed
 
+- Rename plugin to "Xonsh, xoxo, Coconut" (ID unchanged)
 - Bump build chain versions
-
-### Fixed
-
-- Replace deprecated method call
 
 ## 1.3.0 - 2026-05-13
 
