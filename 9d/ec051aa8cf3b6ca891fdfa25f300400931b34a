@@ -1,0 +1,21 @@
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/lsp/LspServerCommand.kt
+  s_926d4c7b726665::t_adfe673942576d 1-68
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/lsp/XonshLspSettings.kt
+  s_926d4c7b726665::t_3ea18766cc4efb 9-11,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9dec051aa8cf3b6ca891fdfa25f300400931b34a",
+  "prompts": {},
+  "sessions": {
+    "s_926d4c7b726665": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ab81cba-1448-4ad4-86bf-349f97763595",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
