@@ -12,3 +12,8 @@ updates:
       gradle:
         patterns:
           - "*"
+    ignore:
+      # CodeQL's Kotlin extractor doesn't support Kotlin 2.5 yet ("Kotlin version too new"):
+      # https://github.com/github/codeql/issues/23167. Remove once it does.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5.0"]

@@ -1,5 +1,4 @@
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
-import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import java.util.*
 
 // Build-time security pins: transitive deps of the Gradle plugins below (Dependabot alerts).
@@ -7,8 +6,8 @@ import java.util.*
 buildscript {
     dependencies {
         constraints {
-            classpath("com.fasterxml.jackson.core:jackson-core:2.23.0")
-            classpath("com.fasterxml.jackson.core:jackson-databind:2.23.0")
+            classpath("com.fasterxml.jackson.core:jackson-core:2.23.1")
+            classpath("com.fasterxml.jackson.core:jackson-databind:2.23.1")
             classpath("org.jsoup:jsoup:1.24.1")
         }
     }
@@ -17,7 +16,7 @@ buildscript {
 plugins {
     id("java")
     id("org.jetbrains.changelog") version "2.5.0"
-    id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("org.jetbrains.kotlin.jvm") version "2.4.21" // 2.5.x: wait for CodeQL support, see .github/dependabot.yml
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
@@ -45,8 +44,6 @@ repositories {
 }
 
 dependencies {
-    testImplementation("junit:junit:4.13.2") // IntelliJ test framework uses JUnit 4
-
     intellijPlatform {
         // Set e.g. `localIdePath=/snap/pycharm-community/current` in `local.properties`.
         // Falls back to downloading the IDE from Maven if unset.
@@ -58,9 +55,15 @@ dependencies {
         }
         plugin("com.redhat.devtools.lsp4ij", "0.30.1")
         bundledPlugin("org.jetbrains.plugins.textmate")
-        testFramework(TestFrameworkType.Platform)
         pluginVerifier("1.411")
     }
+}
+
+// The project has no tests. The IntelliJ Platform Gradle Plugin still creates a `testUi` source set
+// and adds IDE Starter to it (with dozens of transitive deps that Dependabot then flags). Drop them.
+// Remove this block (and re-add a `testFramework(...)` dependency) when adding tests.
+configurations.matching { it.name == "testUiImplementation" }.configureEach {
+    withDependencies { clear() }
 }
 
 intellijPlatform {
