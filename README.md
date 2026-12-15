@@ -45,6 +45,10 @@ The plugin also supports [xoxo](https://github.com/nahoj/xoxo) (`*.xo` files and
 
 If you defined a `xoxo` file type yourself (Settings → Editor → File Types), delete it.
 
+## Coconut
+
+The plugin also supports [Coconut](https://coconut-lang.org/) (`*.coco`, `*.coc`, `*.coconut`) through its language server, `coconut --lsp` (Coconut 3.3+). It is run via `uvx` or `pipx` (`coconut[lsp]`) unless `coconut` is found in `PATH` or a command is specified in Language Server settings → Coconut Language Server. A `coconut` in `PATH` must be installed with the `lsp` extra. Highlighting is keyword-based (the server sends no semantic tokens). See [the Coconut docs](https://coconut.readthedocs.io/en/master/DOCS.html#language-server) for the server's features and options.
+
 ## Development
 ### Build from source
 

@@ -28,6 +28,9 @@
         <h3>xoxo</h3>
         <p>The plugin also supports <a href="https://github.com/nahoj/xoxo">xoxo</a> (<code>*.xo</code> files) through <code>xoxo-lsp</code>, which comes with xoxo, run from <code>PATH</code> unless specified in Language Server settings.</p>
 
+        <h3>Coconut</h3>
+        <p>The plugin also supports <a href="https://coconut-lang.org/">Coconut</a> (<code>*.coco</code> files) through its language server, <code>coconut --lsp</code> (Coconut 3.3+), run via <code>uvx</code> or <code>pipx</code> unless <code>coconut</code> is found in <code>PATH</code> or a command is specified in Language Server settings.</p>
+
         <h3>Known issue</h3>
         <p>If <code>*.xsh</code> / <code>*.xonshrc</code> files are registered as Python in your IDE (which PyCharm may suggest), the plugin will not work on them. To fix it, go to Settings → Editor → File Types → Python and remove xsh extensions, then restart the IDE.</p>
     ]]></description>
@@ -45,6 +48,12 @@
             implementationClass="eu.nahoj.xonsh.jetbrains.xoxo.XoxoFileType"
             extensions="xo"
             hashBangs="xoxo"/>
+        <notificationGroup id="Coconut Language Server" displayType="BALLOON"/>
+        <fileType
+            name="Coconut"
+            implementationClass="eu.nahoj.xonsh.jetbrains.coconut.CoconutFileType"
+            extensions="coco;coc;coconut"
+            hashBangs="coconut-run"/>
     </extensions>
 
     <extensions defaultExtensionNs="com.intellij.textmate">
@@ -73,5 +82,15 @@
             fileType="xoxo"
             serverId="xoxo"
             languageId="xoxo"/>
+
+        <server
+            id="coconut"
+            name="Coconut Language Server"
+            factoryClass="eu.nahoj.xonsh.jetbrains.coconut.CoconutLspServerFactory"
+            lastDocumentDisconnectedTimeout="300"/>
+        <fileTypeMapping
+            fileType="Coconut"
+            serverId="coconut"
+            languageId="coconut"/>
     </extensions>
 </idea-plugin>

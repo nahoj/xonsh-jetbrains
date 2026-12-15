@@ -5,6 +5,7 @@
 ### Added
 
 - xoxo support: `*.xo` file type and `xoxo-lsp` language server.
+- Coconut support: `*.coco` file type and `coconut --lsp` language server.
 
 ### Changed
 
