@@ -1,0 +1,25 @@
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/coconut/Coconut.kt
+  s_926d4c7b726665::t_5ed46a30a151f9 1-115
+CHANGELOG.md
+  s_926d4c7b726665::t_6ab1006aef78fd 8
+README.md
+  s_926d4c7b726665::t_f2b8d2c841670b 48-51
+src/main/resources/META-INF/plugin.xml
+  s_926d4c7b726665::t_872b14c3f7ed8f 31-33,51-56,85-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0caeba347a1fc77eeb8baaf2a26e5766379a0f8e",
+  "prompts": {},
+  "sessions": {
+    "s_926d4c7b726665": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ab81cba-1448-4ad4-86bf-349f97763595",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
