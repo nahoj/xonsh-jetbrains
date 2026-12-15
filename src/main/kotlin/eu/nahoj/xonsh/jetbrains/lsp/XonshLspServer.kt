@@ -1,6 +1,5 @@
 package eu.nahoj.xonsh.jetbrains.lsp
 
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.openapi.project.Project
 import com.redhat.devtools.lsp4ij.server.ProcessStreamConnectionProvider
 
@@ -19,11 +18,5 @@ class XonshLspServer(project: Project, customCommand: List<String>? = null) : Pr
                     ?.let { listOf(it, "run", "--spec", "xonsh-lsp[jedi]", "xonsh-lsp") }
                 ?: listOf("xonsh-lsp")
         }
-
-        /// Looks up [baseName] in the real user PATH, as opposed to the environment from
-        /// which the IDE was run. Handles the Windows executable extensions (.exe, .bat...).
-        private fun findExecutable(baseName: String): String? =
-            // Deprecated method but the replacement is since 2026.3 and @Experimental
-            PathEnvironmentVariableUtil.findExecutableInPathOnAnyOS(baseName)?.absolutePath
     }
 }
