@@ -1,0 +1,17 @@
+CHANGELOG.md
+  h_37cf0ca79efab3 12
+src/main/resources/META-INF/plugin.xml
+  h_37cf0ca79efab3 4-5,8-18,20-21,26-27,30-40,42,44-50,53-58,60-63,66-68
+  h_37cf0ca79efab3 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "48ce332c619fc76411093e87a9b130da4946d589",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
