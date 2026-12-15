@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- xoxo support: `*.xo` file type and `xoxo-lsp` language server.
+
 ### Changed
 
 - Bump build chain versions

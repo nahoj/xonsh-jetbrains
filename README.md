@@ -39,6 +39,12 @@ The plugin is known to work on Linux and macOS. I expect it to work on Windows i
 
 If `*.xsh` / `*.xonshrc` files are registered as Python in your IDE (which PyCharm may suggest), the plugin will not work on them. To fix it, go to Settings → Editor → File Types → Python and remove xsh extensions, then restart the IDE.
 
+## xoxo
+
+The plugin also supports [xoxo](https://github.com/nahoj/xoxo) (`*.xo` files and `#!...xoxo` scripts) through `xoxo-lsp`, which comes with xoxo. It is run from `PATH` unless specified in Language Server settings → xoxo Language Server. Highlighting comes from the server (semantic tokens). See [xoxo-lsp](https://github.com/nahoj/xoxo/blob/main/docs/xoxo-lsp.md) for its features and options.
+
+If you defined a `xoxo` file type yourself (Settings → Editor → File Types), delete it.
+
 ## Development
 ### Build from source
 

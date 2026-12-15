@@ -25,6 +25,9 @@
             <li><code>basedpyright</code>, <code>ty</code>, and <code>lsp-proxy</code> don't work as well as of 05/2026.</li>
         </ul>
 
+        <h3>xoxo</h3>
+        <p>The plugin also supports <a href="https://github.com/nahoj/xoxo">xoxo</a> (<code>*.xo</code> files) through <code>xoxo-lsp</code>, which comes with xoxo, run from <code>PATH</code> unless specified in Language Server settings.</p>
+
         <h3>Known issue</h3>
         <p>If <code>*.xsh</code> / <code>*.xonshrc</code> files are registered as Python in your IDE (which PyCharm may suggest), the plugin will not work on them. To fix it, go to Settings → Editor → File Types → Python and remove xsh extensions, then restart the IDE.</p>
     ]]></description>
@@ -36,6 +39,12 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <notificationGroup id="Xonsh Language Server" displayType="BALLOON"/>
+        <notificationGroup id="xoxo Language Server" displayType="BALLOON"/>
+        <fileType
+            name="xoxo"
+            implementationClass="eu.nahoj.xonsh.jetbrains.xoxo.XoxoFileType"
+            extensions="xo"
+            hashBangs="xoxo"/>
     </extensions>
 
     <extensions defaultExtensionNs="com.intellij.textmate">
@@ -54,5 +63,15 @@
             serverId="xonsh"
             patterns="*.xsh;.xonshrc;xonshrc"
             languageId="xonsh"/>
+
+        <server
+            id="xoxo"
+            name="xoxo Language Server"
+            factoryClass="eu.nahoj.xonsh.jetbrains.xoxo.XoxoLspServerFactory"
+            lastDocumentDisconnectedTimeout="300"/>
+        <fileTypeMapping
+            fileType="xoxo"
+            serverId="xoxo"
+            languageId="xoxo"/>
     </extensions>
 </idea-plugin>
