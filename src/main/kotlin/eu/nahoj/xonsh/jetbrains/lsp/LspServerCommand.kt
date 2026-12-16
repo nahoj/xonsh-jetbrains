@@ -28,7 +28,8 @@ class ServerCommandSettings(
 ) {
     private val emptyJsonObjectRegex = Regex("[{}\\s]*")
 
-    fun readServerCommand(project: Project): List<String>? {
+    /// [notifyErrors]: whether to notify the user of a parsing error. Pass false when polling.
+    fun readServerCommand(project: Project, notifyErrors: Boolean = true): List<String>? {
         val settings = GlobalLanguageServerSettings.getInstance()
             .getLanguageServerSettings(serverId)
             ?: return null
@@ -49,7 +50,7 @@ class ServerCommandSettings(
                 ?.map { it.asString }
                 ?.takeIf { it.isNotEmpty() }
         } catch (e: Exception) {
-            notifyParseError(project, e.message ?: e.javaClass.simpleName)
+            if (notifyErrors) notifyParseError(project, e.message ?: e.javaClass.simpleName)
             null
         }
     }

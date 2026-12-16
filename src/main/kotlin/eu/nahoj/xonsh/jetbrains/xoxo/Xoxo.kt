@@ -56,4 +56,6 @@ class XoxoLspServerFactory : CommandLspServerFactory(
         """.trimIndent()
     ),
     defaultCommand = { listOf(findExecutable("xoxo-lsp") ?: "xoxo-lsp") },
+    requiredExecutable = "xoxo-lsp",
+    installHint = "It comes with xoxo (github.com/nahoj/xoxo).",
 )
