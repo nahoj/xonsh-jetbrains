@@ -1,0 +1,14 @@
+README.md
+  h_37cf0ca79efab3 6-12,23-26,33,35,37,39,41-43,45,47,49,51-52,54-56,58-67,88,94-96,98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bbc812f6b5f0d79ae483e9dbb52dc9efb4ab6fa7",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
