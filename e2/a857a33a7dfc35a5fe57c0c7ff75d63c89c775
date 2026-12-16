@@ -1,0 +1,24 @@
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/xoxo/Xoxo.kt
+  s_6da9265afc30b4::t_6cfecf99ba736c 60
+  s_6da9265afc30b4::t_a2dadb5d3a9f1f 59
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/lsp/CommandLspServerFactory.kt
+  s_6da9265afc30b4::t_e842766dbe7e8e 3-4,6,9,18-21,24,28-30,43-45,50-93
+src/main/kotlin/eu/nahoj/xonsh/jetbrains/lsp/LspServerCommand.kt
+  s_6da9265afc30b4::t_1fa3d5c3371d2b 31-32,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e2a857a33a7dfc35a5fe57c0c7ff75d63c89c775",
+  "prompts": {},
+  "sessions": {
+    "s_6da9265afc30b4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "264db4c0-facb-4497-b4fb-16a7f98bfec5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
