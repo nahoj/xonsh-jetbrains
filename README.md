@@ -3,7 +3,13 @@
 [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/nahoj/xonsh-jetbrains/total)](https://github.com/nahoj/xonsh-jetbrains/releases)
 [![GitHub commits since latest release](https://img.shields.io/github/commits-since/nahoj/xonsh-jetbrains/latest)](https://github.com/nahoj/xonsh-jetbrains/commits)
 
-This is a plugin that adds [Xonsh](https://xon.sh/) language support to JetBrains IDEs (IntelliJ, PyCharm, etc.).
+This plugin adds support for three Python-extending languages to JetBrains IDEs (IntelliJ, PyCharm, etc.):
+
+- [Xonsh](https://xon.sh/) extends Python into a full-featured shell (`*.xsh`, `.xonshrc`)
+- [xoxo](https://github.com/nahoj/xoxo) reworks Xonsh's language for more fluid interactive use (`*.xo`, `#!...xoxo` scripts)
+- [Coconut](https://coconut-lang.org/) extends Python with functional programming features (`*.coco`, `*.coc`, `*.coconut`)
+
+Support for each language is powered by its respective language server through [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij).
 
 You can install it from your IDE or the [Marketplace](https://plugins.jetbrains.com/plugin/31595), or build it from source (see below).
 
@@ -11,43 +17,54 @@ You can install it from your IDE or the [Marketplace](https://plugins.jetbrains.
 
 ## Features
 
-Features are basically that of [xonsh-language-server](https://github.com/FoamScience/xonsh-language-server):
-
 - Syntax highlighting
 - Code completion
 - Inspections / diagnostics
-- Documentation on hover, and other useful info such as env var values.
-- Go To Declaration, Show/Find Usages
-- and more
+- Documentation on hover
+- Go To Declaration, Show/Find Usages, Rename
+
+The exact feature set depends on each language server (see [Language specifics](#language-specifics)).
 
 ## Install
 ### Prerequisites
 
 IntelliJ-based IDE (PyCharm, etc.) v2024.2+ with [LSP4IJ plugin](https://plugins.jetbrains.com/plugin/23257-lsp4ij) (installed automatically).
 
-[xonsh-lsp](https://github.com/FoamScience/xonsh-language-server) is run via `uvx` or `pipx` unless installed in `PATH` or specified in Language Server settings. ℹ️ As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).
+⚠️ xoxo has to be installed separately for the plugin to support it.
 
-The plugin is known to work on Linux and macOS. I expect it to work on Windows if `xonsh-lsp` does as well.
+The plugin is known to work on Linux and macOS. I expect it to work on Windows if the language servers do as well. xoxo does not support Windows outside the WSL as of this writing.
 
-### Python LSP backend
+### Language servers
 
-`xonsh-lsp` supports several Python backends:
-- [jedi](https://github.com/davidhalter/jedi) (default, built-in), [pyright](https://github.com/microsoft/pyright), and [pylsp](https://github.com/python-lsp/python-lsp-server) work well out of the box.
-- `basedpyright`, `ty`, and `lsp-proxy` don't work as well as of 05/2026.
+Each server starts automatically when you open a matching file. You can set its command in Settings → Languages & Frameworks → Language Servers.
 
-### ⚠️ Known Issue
+- **Xonsh**: `xonsh-lsp` from [xonsh-language-server](https://github.com/FoamScience/xonsh-language-server), taken from `PATH`, otherwise run via `uvx` or `pipx`. ℹ️ As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).
+- **xoxo**: `xoxo-lsp`, which comes with xoxo, taken from `PATH`.
+- **Coconut**: `coconut --lsp` (Coconut 3.3+), taken from `PATH`, otherwise run via `uvx` or `pipx` (`coconut[lsp]`). A `coconut` in `PATH` must be installed with the `lsp` extra.
 
-If `*.xsh` / `*.xonshrc` files are registered as Python in your IDE (which PyCharm may suggest), the plugin will not work on them. To fix it, go to Settings → Editor → File Types → Python and remove xsh extensions, then restart the IDE.
+### ⚠️ Known issues
 
-## xoxo
+If your IDE registered any of the file extensions (`.xsh`, `.xo`, `.coco`, etc.) as Python (which PyCharm may suggest), the plugin will not work on them. Remove these extensions in Settings → Editor → File Types → Python, then restart the IDE.
 
-The plugin also supports [xoxo](https://github.com/nahoj/xoxo) (`*.xo` files and `#!...xoxo` scripts) through `xoxo-lsp`, which comes with xoxo. It is run from `PATH` unless specified in Language Server settings → xoxo Language Server. Highlighting comes from the server (semantic tokens). See [xoxo-lsp](https://github.com/nahoj/xoxo/blob/main/docs/xoxo-lsp.md) for its features and options.
+Likewise, if you defined a `xoxo` file type yourself (Settings → Editor → File Types), delete it.
 
-If you defined a `xoxo` file type yourself (Settings → Editor → File Types), delete it.
+## Language specifics
+### Xonsh
 
-## Coconut
+- A bundled TextMate grammar provides highlighting, which the server refines.
+- Python backend for `xonsh-lsp` (in Language Server settings): [jedi](https://github.com/davidhalter/jedi) (default, built-in), [pyright](https://github.com/microsoft/pyright) and [pylsp](https://github.com/python-lsp/python-lsp-server) work well; `basedpyright`, `ty` and `lsp-proxy` work less well (as of 05/2026).
+- Hover also shows useful info such as environment variable values.
 
-The plugin also supports [Coconut](https://coconut-lang.org/) (`*.coco`, `*.coc`, `*.coconut`) through its language server, `coconut --lsp` (Coconut 3.3+). It is run via `uvx` or `pipx` (`coconut[lsp]`) unless `coconut` is found in `PATH` or a command is specified in Language Server settings → Coconut Language Server. A `coconut` in `PATH` must be installed with the `lsp` extra. Highlighting is keyword-based (the server sends no semantic tokens). See [the Coconut docs](https://coconut.readthedocs.io/en/master/DOCS.html#language-server) for the server's features and options.
+### xoxo
+
+- Highlighting comes from `xoxo-lsp`'s semantic tokens.
+- Optional features, enabled in Language Server settings → xoxo Language Server: command argument completion with [carapace](https://carapace.sh/), and Jedi-based Python features.
+- See [xoxo-lsp](https://github.com/nahoj/xoxo/blob/main/docs/xoxo-lsp.md) for all its features and options.
+
+### Coconut
+
+- Coconut keywords and built-ins are highlighted without the server (it sends no semantic tokens).
+- See [the Coconut docs](https://coconut.readthedocs.io/en/master/DOCS.html#language-server) for the server's features and options.
 
 ## Development
 ### Build from source
@@ -68,14 +85,16 @@ By default, it downloads PyCharm from Maven. To skip the download and use your l
 
 ```properties
 #localIdePath=/Applications/PyCharm Professional.app/Contents
-#localIdePath=/home/<user>/.local/share/JetBrains/Toolbox/apps/intellij-idea-ultimate
+#localIdePath=/home/<user>/.local/share/JetBrains/Toolbox/apps/intellij-idea
 localIdePath=/snap/pycharm-community/current
 ```
 
 ## Credits
 
-Most features are provided by [xonsh-language-server](https://github.com/FoamScience/xonsh-language-server).
+xoxo and Coconut support is provided by the projects themselves.
 
-Syntax highlighting outside LSP scope uses the TextMate grammar from [vscode-xonsh](https://github.com/jnoortheen/vscode-xonsh), itself based on [MagicPython](https://github.com/MagicStack/MagicPython).
+Xonsh support is mostly provided by [xonsh-language-server](https://github.com/FoamScience/xonsh-language-server).
+
+Xonsh syntax highlighting outside LSP scope uses the TextMate grammar from [vscode-xonsh](https://github.com/jnoortheen/vscode-xonsh), itself based on [MagicPython](https://github.com/MagicStack/MagicPython).
 
 Logo [from the Xonsh project](https://github.com/xonsh/logo) (MIT License).
