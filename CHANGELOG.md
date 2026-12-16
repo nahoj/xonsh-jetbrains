@@ -2,16 +2,6 @@
 
 ## Unreleased
 
-### Added
-
-- xoxo support: `*.xo` file type and `xoxo-lsp` language server.
-- Coconut support: `*.coco` file type and `coconut --lsp` language server.
-
-### Changed
-
-- Rename plugin to "Xonsh, xoxo, Coconut" (ID unchanged)
-- Bump build chain versions
-
 ## 1.3.0 - 2026-05-13
 
 ### Changed
