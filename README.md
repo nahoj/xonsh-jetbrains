@@ -46,7 +46,7 @@ Each server starts automatically when you open a matching file. You can set its 
 
 If your IDE registered any of the file extensions (`.xsh`, `.xo`, `.coco`, etc.) as Python (which PyCharm may suggest), the plugin will not work on them. Remove these extensions in Settings → Editor → File Types → Python, then restart the IDE.
 
-Likewise, if you defined a `xoxo` file type yourself (Settings → Editor → File Types), delete it.
+Likewise, if you defined any of the file types yourself (Settings → Editor → File Types), delete them.
 
 ## Language specifics
 ### Xonsh
