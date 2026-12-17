@@ -1,0 +1,23 @@
+README.md
+  s_e83ca304dace1e::t_40ee2d5aa155aa 92-103
+CHANGELOG.md
+  s_e83ca304dace1e::t_6381d22b6ebcd7 3
+build.gradle.kts
+  s_e83ca304dace1e::t_09564aa7558ea9 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1736fe8e2f1bfeaa9f807c1f7cda10a12bc5b9d5",
+  "prompts": {},
+  "sessions": {
+    "s_e83ca304dace1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84a20d99-bc52-4398-ae81-948cef797100",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
