@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0 - 2026-12-17
+
 ### Added
 
 - xoxo support: `*.xo` file type and `xoxo-lsp` language server.
