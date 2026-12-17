@@ -91,15 +91,15 @@ localIdePath=/snap/pycharm-community/current
 
 ### Release
 
-The version comes from `version` in `build.gradle.kts`, **not** from the Git tag or the GitHub release title.
+The version comes from `pluginVersion` in `gradle.properties`.
 
-1. Add entries under `## Unreleased` in `CHANGELOG.md` as you go. Never rename this heading by hand: the release workflow does it.
-2. Set `version = "X.Y.Z"` in `build.gradle.kts`, commit, and push to `main`.
-3. The Build workflow creates a draft GitHub release named `X.Y.Z`, with the `Unreleased` section as its notes. Edit the notes if needed, then publish it without changing its title or tag.
+1. Add entries under `## Unreleased` in `CHANGELOG.md` as you go.
+2. Set `pluginVersion=X.Y.Z` in `gradle.properties`, commit, and push to `main`.
+3. The Build workflow creates a draft GitHub release named `X.Y.Z`, with the `Unreleased` section as its notes. Edit the notes if needed, then publish it.
 4. The Release workflow attaches the `X.Y.Z` plugin zip to the release and opens a pull request that renames `Unreleased` to `X.Y.Z - <date>` and adds a new empty `Unreleased`. Merge it.
-5. Upload the zip to the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/31595) by hand, since the `publishPlugin` step in `release.yml` is disabled.
+5. Download the zip attached to the GitHub release and upload it to the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/31595) by hand (the `publishPlugin` step in `release.yml` is disabled). Use that zip rather than a local build: its "What's New" notes come from the `X.Y.Z` section of the changelog.
 
-This follows the [release flow](https://github.com/JetBrains/intellij-platform-plugin-template#release-flow) of the IntelliJ Platform Plugin Template, except that the template keeps the version in `gradle.properties`.
+This follows the [release flow](https://github.com/JetBrains/intellij-platform-plugin-template#release-flow) of the IntelliJ Platform Plugin Template.
 
 ## Credits
 

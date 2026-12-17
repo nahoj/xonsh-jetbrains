@@ -1,3 +1,4 @@
+import org.jetbrains.changelog.Changelog
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import java.util.*
 
@@ -21,7 +22,7 @@ plugins {
 }
 
 group = "eu.nahoj.xonsh"
-version = "2.0.0"
+version = providers.gradleProperty("pluginVersion").get()
 
 // Load local.properties
 val localProperties: Properties = Properties()
@@ -87,6 +88,19 @@ intellijPlatform {
         }
     }
     pluginConfiguration {
+        // "What's New" on the Marketplace: the CHANGELOG.md section of the current version
+        // (created by patchChangelog in the Release workflow), or Unreleased before that.
+        val changelog = project.changelog // local variable for configuration cache compatibility
+        changeNotes = providers.gradleProperty("pluginVersion").map { pluginVersion ->
+            with(changelog) {
+                renderItem(
+                    (getOrNull(pluginVersion) ?: getUnreleased())
+                        .withHeader(false)
+                        .withEmptySections(false),
+                    Changelog.OutputType.HTML,
+                )
+            }
+        }
         ideaVersion {
             sinceBuild = "242" // Java 21
             untilBuild = null
