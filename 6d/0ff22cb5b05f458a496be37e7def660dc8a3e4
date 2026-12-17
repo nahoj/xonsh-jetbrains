@@ -1,0 +1,21 @@
+build.gradle.kts
+  s_e83ca304dace1e::t_5d7594a7f58ae1 1,25,91-103
+gradle.properties
+  s_e83ca304dace1e::t_7d175c6ed312a6 6-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6d0ff22cb5b05f458a496be37e7def660dc8a3e4",
+  "prompts": {},
+  "sessions": {
+    "s_e83ca304dace1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84a20d99-bc52-4398-ae81-948cef797100",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
