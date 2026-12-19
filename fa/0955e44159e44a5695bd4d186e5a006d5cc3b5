@@ -1,0 +1,20 @@
+README.md
+  h_37cf0ca79efab3 8-9,16,35-37,39,48-51,57-59,63-69,94-95
+project/coconut.md
+  h_37cf0ca79efab3 1-4
+project/jetbrains_builtin_lsp.md
+  h_37cf0ca79efab3 1,5
+project/xonsh.md
+  h_37cf0ca79efab3 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa0955e44159e44a5695bd4d186e5a006d5cc3b5",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
