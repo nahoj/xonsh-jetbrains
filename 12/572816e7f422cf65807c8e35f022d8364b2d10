@@ -1,0 +1,18 @@
+README.md
+  h_37cf0ca79efab3 67-69
+gradle.properties
+  h_37cf0ca79efab3 8
+src/main/resources/META-INF/plugin.xml
+  h_37cf0ca79efab3 34-36,47-49,52-56,58-59,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "12572816e7f422cf65807c8e35f022d8364b2d10",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
