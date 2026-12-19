@@ -1,35 +1,8 @@
-# xonsh-jetbrains — project status
-
-## Architecture decisions made
-
-- **LSP**: xonsh-language-server (FoamScience) via pygls + tree-sitter-xonsh + Jedi.
-  Pipeline: tree-sitter parse → transpile xonsh→Python (bidirectional column mapping)
-  → Jedi for completion/hover/goto/references/diagnostics. 302 upstream tests pass.
-  Server installed via `uv tool install 'xonsh-lsp[jedi]'`.
-
-- **IDE client**: IntelliJ plugin using LSP4IJ (com.redhat.devtools.lsp4ij)
-  as the LSP client. No custom Xonsh `Language` / `FileType` — the bundled TextMate
-  plugin claims `.xsh` / `.xonshrc` via the grammar bundle, and LSP4IJ binds the
-  server through `fileNamePatternMapping` (`*.xsh;.xonshrc;xonshrc`,
-  languageId=`xonsh`). `xonsh-lsp` runs over stdio.
-
-- **Syntax highlighting**: TextMate grammar recycled from vscode-xonsh (MIT).
-  Shipped as a VS Code-style bundle under `src/main/resources/textmate/xonsh/`
-  (`package.json` + `language-configuration.json` + `syntaxes/xonsh.tmLanguage.json`)
-  and registered via `com.intellij.textmate.bundleProvider`. Provider extracts to
-  `PathManager.getSystemDir()/xonsh-textmate/xonsh/` because the TM plugin reads
-  bundles from a real filesystem `Path` (NIO), not from the jar.
-
-## Backlog / discussed but not started
-
-- Icon for the FileType (null for now)
-- Plugin tests
-
-## Use Jetbrains built-in LSP support instead of LSP4IJ → Later
+# Use Jetbrains built-in LSP support instead of LSP4IJ - 2026-11-08
 
 > - could the plugin use it instead of using LSP4IJ
 > - should it
-> - would it be easy to use the builtin support is available and LSP4IJ as fallback for users on earlier versions?
+> - would it be easy to use the builtin support if available and LSP4IJ as fallback for users on earlier versions?
 
 Short answer: yes, it could. I don't think it should right now. Supporting both is doable, but it's the most expensive of the three options.
 
