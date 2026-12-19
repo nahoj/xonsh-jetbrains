@@ -27,19 +27,13 @@
             <li>Go To Declaration, Show/Find Usages, Rename</li>
         </ul>
 
-        <h3>Language servers</h3>
         <p>Each server starts automatically when you open a matching file. You can set its command
             in Settings → Languages &amp; Frameworks → Language Servers.</p>
-        <ul>
-            <li><b>Xonsh</b>: <code>xonsh-lsp</code> from
-                <a href="https://github.com/FoamScience/xonsh-language-server">xonsh-language-server</a>,
-                taken from <code>PATH</code>, otherwise run via <code>uvx</code> or <code>pipx</code>.</li>
-            <li><b>xoxo</b>: <code>xoxo-lsp</code>, which comes with xoxo, taken from <code>PATH</code>.</li>
-            <li><b>Coconut</b>: <code>coconut --lsp</code> (Coconut 3.3+), taken from <code>PATH</code>,
-                otherwise run via <code>uvx</code> or <code>pipx</code>.</li>
-        </ul>
 
         <h3>Xonsh specifics</h3>
+        <p>Uses <a href="https://github.com/FoamScience/xonsh-language-server"><b>xonsh-lsp</b></a>,
+            taken from <code>PATH</code>, otherwise run via <code>uvx</code> or <code>pipx</code>.</p>
+        <p>ℹ️ As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).</p>
         <ul>
             <li>A bundled TextMate grammar provides highlighting, which the server refines.</li>
             <li>Python backend for <code>xonsh-lsp</code> (in Language Server settings):
@@ -47,22 +41,25 @@
                 <a href="https://github.com/microsoft/pyright">pyright</a> and
                 <a href="https://github.com/python-lsp/python-lsp-server">pylsp</a> work well;
                 <code>basedpyright</code>, <code>ty</code> and <code>lsp-proxy</code> work less well (as of 05/2026).</li>
-            <li>Hover also shows useful info such as environment variable values.</li>
         </ul>
 
         <h3>xoxo specifics</h3>
-        <ul>
-            <li>Highlighting comes from <code>xoxo-lsp</code>'s semantic tokens.</li>
-            <li>Optional features, enabled in Language Server settings: command argument completion with
-                <a href="https://carapace.sh/">carapace</a>, and Jedi-based Python features.</li>
-        </ul>
+        <p>Uses <a href="https://nahoj.github.io/xoxo/xoxo-lsp.html"><b>xoxo-lsp</b></a>, which comes with xoxo,
+            taken from <code>PATH</code>. Won't work if xoxo(-lsp) is not installed.</p>
+        <p>Highlighting comes from <code>xoxo-lsp</code>, so it is absent outside LSP scope (diffs, etc.).</p>
 
         <h3>Coconut specifics</h3>
+        <p>Uses <a href="https://coconut.readthedocs.io/en/master/DOCS.html#language-server"><b>coconut --lsp</b></a>
+            (Coconut 3.3+), taken from <code>PATH</code>, otherwise run via <code>uvx</code> or <code>pipx</code>
+            (<code>coconut[lsp]</code>). A <code>coconut</code> in <code>PATH</code> must be installed with the
+            <code>lsp</code> extra.</p>
+        <p>Server features not exposed in the plugin (could be if there is any demand):</p>
         <ul>
-            <li>Coconut keywords and built-ins are highlighted without the server.</li>
+            <li>formatting</li>
+            <li>reading packages from a project's venv for completion, type checking, etc.</li>
         </ul>
 
-        <h3>Known issue</h3>
+        <h3>⚠️ Existing file types</h3>
         <p>If your IDE registered any of the file extensions (<code>.xsh</code>, <code>.xo</code>, <code>.coco</code>, etc.)
             as Python (which PyCharm may suggest), the plugin will not work on them. Remove these extensions in
             Settings → Editor → File Types → Python, then restart the IDE.</p>

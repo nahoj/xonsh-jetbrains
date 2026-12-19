@@ -64,9 +64,9 @@ Uses **[coconut --lsp](https://coconut.readthedocs.io/en/master/DOCS.html#langua
 
 > ℹ️ A `coconut` in `PATH` must be installed with the `lsp` extra.
 
-- Server features not exposed in the plugin (could be if there is any demand, see `project/coconut.md`):
-  - formatting
-  - reading packages from a project's venv for completion, type checking, etc.
+Server features not exposed in the plugin (could be if there is any demand, see `project/coconut.md`):
+- formatting
+- reading packages from a project's venv for completion, type checking, etc.
 
 ## Development
 ### Build from source
