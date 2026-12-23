@@ -94,7 +94,7 @@ localIdePath=/snap/pycharm-community/current
 ```
 
 > [!WARNING]
-> `./gradlew verifyPlugin` downloads multiple IDE versions and can take up several dozen GB. Only run it if you have the disk space.
+> `./gradlew verifyPlugin` downloads multiple IDE versions and can use tens of GB of disk space. Only run it if you have them.
 
 ### Release
 
