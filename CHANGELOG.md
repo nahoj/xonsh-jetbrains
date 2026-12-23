@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Line-comment toggle for xoxo and Coconut
+
 ## 2.0.1 - 2026-12-19
 
 ### Changed
