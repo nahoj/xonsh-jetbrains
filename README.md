@@ -48,7 +48,7 @@ The plugin is known to work on Linux and macOS. I expect it to work on Windows i
 Uses **[xonsh-lsp](https://github.com/FoamScience/xonsh-language-server)**, taken from `PATH`, otherwise run via `uvx` or `pipx`.
 
 > [!NOTE]
-> As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).
+> A `xonsh-lsp` in `PATH` must be installed with the `jedi` extra, or configured to use a different Python backend.
 
 - A bundled TextMate grammar provides highlighting, which the server refines.
 - Python backend for `xonsh-lsp` (in Language Server settings): [jedi](https://github.com/davidhalter/jedi) (default, built-in), [pyright](https://github.com/microsoft/pyright) and [pylsp](https://github.com/python-lsp/python-lsp-server) work well; `basedpyright`, `ty` and `lsp-proxy` work less well (as of 05/2026).

@@ -32,8 +32,9 @@
 
         <h3>Xonsh specifics</h3>
         <p>Uses <a href="https://github.com/FoamScience/xonsh-language-server"><b>xonsh-lsp</b></a>,
-            taken from <code>PATH</code>, otherwise run via <code>uvx</code> or <code>pipx</code>.</p>
-        <p>ℹ️ As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).</p>
+            taken from <code>PATH</code>, or from Pypi using <code>uvx</code> or <code>pipx</code>.
+            A `xonsh-lsp` in `PATH` must be installed with the `jedi` extra, or configured to use a
+            different Python backend.</p>
         <ul>
             <li>A bundled TextMate grammar provides highlighting, which the server refines.</li>
             <li>Python backend for <code>xonsh-lsp</code> (in Language Server settings):
@@ -50,7 +51,7 @@
 
         <h3>Coconut specifics</h3>
         <p>Uses <a href="https://coconut.readthedocs.io/en/master/DOCS.html#language-server"><b>coconut --lsp</b></a>
-            (Coconut 3.3+), taken from <code>PATH</code>, otherwise run via <code>uvx</code> or <code>pipx</code>
+            (Coconut 3.3+), taken from <code>PATH</code>, or from Pypi using <code>uvx</code> or <code>pipx</code>
             (<code>coconut[lsp]</code>). A <code>coconut</code> in <code>PATH</code> must be installed with the
             <code>lsp</code> extra.</p>
         <p>Server features not exposed in the plugin (could be if there is any demand):</p>
