@@ -13,7 +13,7 @@ Support for each language is powered by its respective language server through [
 
 You can install it from your IDE or the [Marketplace](https://plugins.jetbrains.com/plugin/31595), or build it from source (see below).
 
-> **Status:** It works. I intend to fix bugs and possibly make improvements over time. Issues and PRs are welcome.
+**Status:** It works. I intend to fix bugs and possibly make improvements over time. Issues and PRs are welcome.
 
 ## Features
 
@@ -32,22 +32,23 @@ IntelliJ-based IDE (PyCharm, etc.) v2024.2+ with [LSP4IJ plugin](https://plugins
 
 Each server starts automatically when you open a matching file. You can set its command in Settings → Languages & Frameworks → Language Servers.
 
-> ⚠️ xoxo has to be installed separately for the plugin to support it.
+> [!IMPORTANT]
+> xoxo has to be installed separately for the plugin to support it.
 
 The plugin is known to work on Linux and macOS. I expect it to work on Windows if the language servers do as well. xoxo does not support Windows outside the WSL as of this writing.
 
-### ⚠️ Existing file types
-
-If your IDE registered any of the file extensions (`.xsh`, `.xo`, `.coco`, etc.) as Python (which PyCharm may suggest), the plugin will not work on them. Remove these extensions in Settings → Editor → File Types → Python, then restart the IDE.
-
-Likewise, if you defined any of the file types yourself (Settings → Editor → File Types), delete them.
+> [!WARNING]
+> If your IDE registered any of the file extensions (`.xsh`, `.xo`, `.coco`, etc.) as Python (which PyCharm may suggest), the plugin will not work on them. Remove these extensions in Settings → Editor → File Types → Python, then restart the IDE.
+>
+> Likewise, if you defined any of the file types yourself (Settings → Editor → File Types), delete them.
 
 ## Language specifics
 ### Xonsh
 
 Uses **[xonsh-lsp](https://github.com/FoamScience/xonsh-language-server)**, taken from `PATH`, otherwise run via `uvx` or `pipx`.
 
-> ℹ️ As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).
+> [!NOTE]
+> As of 05/2026, `xonsh-lsp` doesn't work if installed/run with `mise` (starts but doesn't start its backend).
 
 - A bundled TextMate grammar provides highlighting, which the server refines.
 - Python backend for `xonsh-lsp` (in Language Server settings): [jedi](https://github.com/davidhalter/jedi) (default, built-in), [pyright](https://github.com/microsoft/pyright) and [pylsp](https://github.com/python-lsp/python-lsp-server) work well; `basedpyright`, `ty` and `lsp-proxy` work less well (as of 05/2026).
@@ -62,7 +63,8 @@ Highlighting comes from `xoxo-lsp`, so it is absent outside LSP scope (diffs, et
 
 Uses **[coconut --lsp](https://coconut.readthedocs.io/en/master/DOCS.html#language-server)** (Coconut 3.3+), taken from `PATH`, otherwise run via `uvx` or `pipx` (`coconut[lsp]`).
 
-> ℹ️ A `coconut` in `PATH` must be installed with the `lsp` extra.
+> [!NOTE]
+> A `coconut` in `PATH` must be installed with the `lsp` extra.
 
 Server features not exposed in the plugin (could be if there is any demand, see `project/coconut.md`):
 - formatting
@@ -91,7 +93,8 @@ By default, it downloads PyCharm from Maven. To skip the download and use your l
 localIdePath=/snap/pycharm-community/current
 ```
 
-> ⚠️ `./gradlew verifyPlugin` downloads multiple IDE versions and can take up several dozen GB. Only run it if you have the disk space.
+> [!WARNING]
+> `./gradlew verifyPlugin` downloads multiple IDE versions and can take up several dozen GB. Only run it if you have the disk space.
 
 ### Release
 
