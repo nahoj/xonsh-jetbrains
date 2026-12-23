@@ -1,0 +1,16 @@
+CHANGELOG.md
+  h_37cf0ca79efab3 5-8
+gradle.properties
+  h_37cf0ca79efab3 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1d95c9899106a6b787013ce78f8ebbaee0a27c8",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
