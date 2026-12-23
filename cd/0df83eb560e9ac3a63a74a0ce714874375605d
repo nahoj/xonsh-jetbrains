@@ -1,0 +1,14 @@
+README.md
+  h_37cf0ca79efab3 97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd0df83eb560e9ac3a63a74a0ce714874375605d",
+  "prompts": {},
+  "humans": {
+    "h_37cf0ca79efab3": {
+      "author": "Claude <nahoj@crans.org>"
+    }
+  }
+}
