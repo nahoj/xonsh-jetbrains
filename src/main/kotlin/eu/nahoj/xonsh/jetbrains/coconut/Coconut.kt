@@ -1,7 +1,9 @@
 package eu.nahoj.xonsh.jetbrains.coconut
 
 import com.intellij.ide.highlighter.custom.SyntaxTable
+import com.intellij.lang.Commenter
 import com.intellij.openapi.fileTypes.impl.AbstractFileType
+import eu.nahoj.xonsh.jetbrains.HashLineCommenter
 import eu.nahoj.xonsh.jetbrains.lsp.CommandLspServerFactory
 import eu.nahoj.xonsh.jetbrains.lsp.StaticInitializationOptions
 import eu.nahoj.xonsh.jetbrains.lsp.findExecutable
@@ -57,6 +59,7 @@ class CoconutFileType : AbstractFileType(SyntaxTable().apply {
     override fun getName(): String = NAME
     override fun getDescription(): String = "Coconut"
     override fun getDefaultExtension(): String = "coco"
+    override fun getCommenter(): Commenter = HashLineCommenter
 
     companion object {
         const val NAME = "Coconut"

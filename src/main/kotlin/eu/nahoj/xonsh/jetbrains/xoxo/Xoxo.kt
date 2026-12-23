@@ -1,7 +1,9 @@
 package eu.nahoj.xonsh.jetbrains.xoxo
 
 import com.intellij.ide.highlighter.custom.SyntaxTable
+import com.intellij.lang.Commenter
 import com.intellij.openapi.fileTypes.impl.AbstractFileType
+import eu.nahoj.xonsh.jetbrains.HashLineCommenter
 import eu.nahoj.xonsh.jetbrains.lsp.CommandLspServerFactory
 import eu.nahoj.xonsh.jetbrains.lsp.StaticInitializationOptions
 import eu.nahoj.xonsh.jetbrains.lsp.findExecutable
@@ -20,8 +22,11 @@ class XoxoFileType : AbstractFileType(SyntaxTable().apply {
     isHasStringEscapes = true
 }) {
     override fun getName(): String = NAME
+    @Suppress("DialogTitleCapitalization")
     override fun getDescription(): String = "xoxo shell script"
+
     override fun getDefaultExtension(): String = "xo"
+    override fun getCommenter(): Commenter = HashLineCommenter
 
     companion object {
         const val NAME = "xoxo"
